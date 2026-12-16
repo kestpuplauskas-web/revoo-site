@@ -14,6 +14,11 @@ const ALLOWED_STYLES = new Set([
   "font-weight", "font-style", "text-decoration", "text-align", "color",
   "background-color", "font-size", "font-family", "line-height",
   "margin-left", "padding-left", "text-indent",
+  "margin", "margin-top", "margin-bottom", "margin-right", "padding", "padding-top",
+  "padding-right", "padding-bottom", "width", "max-width", "height", "border",
+  "border-top", "border-bottom", "border-left", "border-right", "border-radius",
+  "border-collapse", "border-spacing", "vertical-align", "display", "letter-spacing",
+  "overflow", "box-shadow", "float",
 ]);
 const SAFE_FONTS = /^(arial|helvetica|verdana|tahoma|trebuchet ms|georgia|times new roman|times|courier new|calibri|cambria|garamond|sans-serif|serif|monospace)$/i;
 
@@ -82,6 +87,15 @@ export function sanitizeEmailHtml(input: string): string {
     }
     const align = attr(attrs, "align");
     if (align && /^(left|right|center|justify)$/i.test(align)) parts.push(`align="${align.toLowerCase()}"`);
+    if (["table", "td", "th", "tr"].includes(tag)) {
+      for (const name of ["width", "height", "cellpadding", "cellspacing", "border", "colspan", "rowspan"]) {
+        const value = attr(attrs, name);
+        if (value && /^\d{1,4}%?$/.test(value)) parts.push(`${name}="${value}"`);
+      }
+      const valign = attr(attrs, "valign");
+      if (valign && /^(top|middle|bottom)$/i.test(valign)) parts.push(`valign="${valign.toLowerCase()}"`);
+      if (attr(attrs, "role") === "presentation") parts.push('role="presentation"');
+    }
     if (tag === "a") {
       const href = attr(attrs, "href");
       const safe = href ? cleanHref(href) : null;

@@ -42,6 +42,8 @@ Administravimo navigaciją grupuok į „Darbo sritis“, „Valdymas“ ir „N
 
 ## El. pašto kampanijos
 
+- Preserve safe inline email layout styles and presentation-table attributes through the shared sanitizer; campaign previews and sending must retain the same design.
+
 Kampanijų laiškai siunčiami per Amazon SES (SigV4, `aws4fetch`) iš serverio; gavėjų eilė saugoma duomenų bazėje, o minutinis siuntimo ciklas suplanuojamas tik kol yra vykdoma kampanija, nes taip paskirstomas siuntimas per dieną be nuolatinio apkrovimo.
 Siuntėjai rotuojami pagal mažiausią dienos limito išnaudojimą, kad nė vienas adresas neviršytų savo saugaus limito.
 

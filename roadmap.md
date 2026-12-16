@@ -1,6 +1,9 @@
 - [x] Replace English demo invitations with the two-month trial and direct registration links.
 - [x] Verify website links and the destination registration page.
 - [x] Verify the destination app now advertises two months free and no card needed.
+- [x] Resume Lovable Cloud at the owner's request.
+- [x] Add and check the supplied poivykio.lt campaign template without starting client sends.
+- [x] Send one test email to kest.puplauskas@gmail.com from the configured info@poivykio.lt sender; sending service accepted it.
 - [x] Refocus the English homepage on immediate free-trial registration, without changing independent Lithuanian copy.
 - [x] Improve heading contrast, mobile navigation and registration visibility.
 - [x] Verify desktop/mobile rendering and the real registration destination; account creation and work inside the separate app are outside this website change.

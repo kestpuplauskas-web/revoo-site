@@ -20,6 +20,7 @@ import {
   type SenderRow,
 } from "@/lib/campaigns.functions";
 import { listTemplates } from "@/lib/templates.functions";
+import poivykioEmail from "@/lib/poivykio-email.html?raw";
 import { REGISTRY_STATUSES } from "@/lib/registry.functions";
 import { CLIENT_STATUS_LABELS, formatDate } from "@/lib/admin-format";
 import { RichEmailEditor } from "@/components/admin/RichEmailEditor";
@@ -327,6 +328,11 @@ function CampaignForm({ data, onClose }: { data: Overview; onClose: () => void }
   }, [filters]);
 
   useEffect(() => {
+    if (templateId === "poivykio") {
+      setSubject("poivykio.lt – Pagalba po eismo įvykių");
+      setBody(poivykioEmail);
+      return;
+    }
     const t = emailTemplates.find((x) => x.id === templateId);
     if (t) {
       setSubject(t.subject ?? "");
@@ -345,7 +351,7 @@ function CampaignForm({ data, onClose }: { data: Overview; onClose: () => void }
       create({
         data: {
           name,
-          template_id: templateId || null,
+          template_id: templateId === "poivykio" ? null : templateId || null,
           subject,
           body,
           filters,
@@ -405,6 +411,7 @@ function CampaignForm({ data, onClose }: { data: Overview; onClose: () => void }
         <Field label="Šablonas" hint="Pasirinkus šabloną, tema ir tekstas užpildomi automatiškai; galite koreguoti.">
           <select className={INPUT} value={templateId} onChange={(e) => setTemplateId(e.target.value)}>
             <option value="">— be šablono —</option>
+            <option value="poivykio">poivykio.lt – Pagalba po eismo įvykių</option>
             {emailTemplates.map((t) => (
               <option key={t.id} value={t.id}>
                 {t.name}
@@ -412,6 +419,12 @@ function CampaignForm({ data, onClose }: { data: Overview; onClose: () => void }
             ))}
           </select>
         </Field>
+        {templateId === "poivykio" && (
+          <p className="text-sm text-ink-soft">
+            Mygtukas „Daugiau informacijos“ atidarys https://www.poivykio.lt.
+            Prieš siųsdami pakeiskite pavyzdinį telefono numerį tikru ir patikrinkite kontaktinį el. paštą.
+          </p>
+        )}
         <Field label="Tema">
           <input className={INPUT} value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} />
         </Field>
